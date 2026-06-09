@@ -8,6 +8,15 @@ KickTable = list[Cell]  # list of (dx, dy) offsets
 def move(shape: Shape, diff: Cell) -> Shape:
   return frozenset((x + diff[0], y + diff[1]) for (x, y) in shape)
 
+def minimal_set(iter: Iterator[Shape]) -> set[Shape]:
+  result: set[Shape] = set()
+  for block in iter:
+    if any(block.issuperset(other) for other in result):
+      break
+    result = {other for other in result if not other.issuperset(block)}
+    result.add(block)
+  return result
+
 def find_immobile_spin_blocks(
     shape: Shape,
     shape_rotated: Shape,
@@ -21,14 +30,6 @@ def find_immobile_spin_blocks(
   (because other directions are definitely blocked to form a line clear).
   If `up_only` is False, we consider all directions.
   """
-  def minimal_set(iter: Iterator[Shape]) -> set[Shape]:
-    result: set[Shape] = set()
-    for block in iter:
-      if any(block.issuperset(other) for other in result):
-        break
-      result = {other for other in result if not other.issuperset(block)}
-      result.add(block)
-    return result
   def iter_immobile_spin_blocks():
     rotated = move(shape_rotated, kicks[-1])
     empty = shape | rotated

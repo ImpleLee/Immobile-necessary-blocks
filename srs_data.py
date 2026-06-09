@@ -1,5 +1,3 @@
-
-
 def cw_rotate_around(cell: tuple[int, int], skew_center: tuple[int, int] = (0, 0)) -> tuple[int, int]:
   x, y = cell
   dx, dy = skew_center
