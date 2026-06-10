@@ -12,7 +12,7 @@ def minimal_set(iter: Iterator[Shape]) -> set[Shape]:
   result: set[Shape] = set()
   for block in iter:
     if any(block.issuperset(other) for other in result):
-      break
+      continue
     result = {other for other in result if not other.issuperset(block)}
     result.add(block)
   return result
