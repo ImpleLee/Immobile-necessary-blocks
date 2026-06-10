@@ -33,7 +33,10 @@ def find_immobile_spin_blocks(
   def iter_immobile_spin_blocks():
     rotated = move(shape_rotated, kicks[-1])
     empty = shape | rotated
-    MOVES: list[Cell] = [(0, 1)] if up_only else [(-1, 0), (1, 0), (0, -1), (0, 1)]
+    ALL_MOVES: list[Cell] = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+    MOVES: list[Cell] = [(0, 1)] if up_only else ALL_MOVES
+    if not all(move(rotated, m) - empty for m in ALL_MOVES):
+      return
     blockers = [
       move(rotated, m) - empty
       for m in MOVES
